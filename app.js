@@ -31,16 +31,24 @@ const PROJECTS = [
 
 const THEME_KEY = 'wm_hub_theme_v1';
 const TASKS_KEY = 'wm_hub_tasks_v1';
+const NOTES_KEY = 'wm_hub_notes_v1';
 
 const els = {
   themeToggle: document.getElementById('themeToggle'),
+  clockDisplay: document.getElementById('clockDisplay'),
+  pendingCount: document.getElementById('pendingCount'),
+  doneCount: document.getElementById('doneCount'),
+  projectsCount: document.getElementById('projectsCount'),
   projectsGrid: document.getElementById('projectsGrid'),
   projectFilters: document.getElementById('projectFilters'),
   taskForm: document.getElementById('taskForm'),
   taskInput: document.getElementById('taskInput'),
   taskCategory: document.getElementById('taskCategory'),
+  taskFilters: document.getElementById('taskFilters'),
   taskList: document.getElementById('taskList'),
   taskEmpty: document.getElementById('taskEmpty'),
+  scratchpad: document.getElementById('scratchpad'),
+  noteStatus: document.getElementById('noteStatus'),
   exportBtn: document.getElementById('exportBtn'),
   importBtn: document.getElementById('importBtn'),
   importFile: document.getElementById('importFile'),
@@ -48,6 +56,17 @@ const els = {
 };
 
 els.year.textContent = new Date().getFullYear();
+els.projectsCount.textContent = PROJECTS.length;
+
+// --- Relógio ---
+function updateClock() {
+  const now = new Date();
+  const time = now.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+  const date = now.toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit' });
+  els.clockDisplay.textContent = `${date} · ${time}`;
+}
+updateClock();
+setInterval(updateClock, 30000);
 
 // --- Tema ---
 function applyTheme(theme) {
@@ -55,26 +74,25 @@ function applyTheme(theme) {
   els.themeToggle.textContent = theme === 'dark' ? 'Tema: Escuro' : 'Tema: Claro';
   localStorage.setItem(THEME_KEY, theme);
 }
-
 applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
-
 els.themeToggle.addEventListener('click', () => {
   const current = document.documentElement.getAttribute('data-theme');
   applyTheme(current === 'dark' ? 'light' : 'dark');
 });
 
 // --- Projetos ---
-let currentFilter = 'all';
+let currentProjectFilter = 'all';
 
 function renderProjects() {
   const filtered =
-    currentFilter === 'all'
+    currentProjectFilter === 'all'
       ? PROJECTS
-      : PROJECTS.filter((p) => p.status === currentFilter);
+      : PROJECTS.filter((p) => p.status === currentProjectFilter);
 
   els.projectsGrid.innerHTML = filtered
     .map((p) => {
-      const target = p.url && p.url !== '#' ? `href="${p.url}" target="_blank" rel="noopener"` : 'href="#projetos"';
+      const target =
+        p.url && p.url !== '#' ? `href="${p.url}" target="_blank" rel="noopener"` : 'href="#projetos"';
       return `
         <a class="project-card" ${target}>
           <div class="project-top">
@@ -95,7 +113,7 @@ function renderProjects() {
 els.projectFilters.addEventListener('click', (e) => {
   const btn = e.target.closest('.chip');
   if (!btn) return;
-  currentFilter = btn.dataset.filter;
+  currentProjectFilter = btn.dataset.filter;
   els.projectFilters.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
   btn.classList.add('active');
   renderProjects();
@@ -103,8 +121,9 @@ els.projectFilters.addEventListener('click', (e) => {
 
 renderProjects();
 
-// --- Tarefas & Ideias (localStorage) ---
+// --- Tarefas & Categorias (localStorage) ---
 let tasks = [];
+let currentTaskCat = 'all';
 
 function loadTasks() {
   try {
@@ -118,11 +137,25 @@ function saveTasks() {
   localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
 }
 
-function renderTasks() {
-  els.taskList.innerHTML = '';
-  els.taskEmpty.style.display = tasks.length ? 'none' : 'block';
+function updateStats() {
+  const done = tasks.filter((t) => t.done).length;
+  const pending = tasks.length - done;
+  els.pendingCount.textContent = pending;
+  els.doneCount.textContent = done;
+}
 
-  tasks.forEach((task) => {
+function renderTasks() {
+  updateStats();
+  els.taskList.innerHTML = '';
+
+  const visible =
+    currentTaskCat === 'all'
+      ? tasks
+      : tasks.filter((t) => t.category === currentTaskCat);
+
+  els.taskEmpty.style.display = visible.length ? 'none' : 'block';
+
+  visible.forEach((task) => {
     const li = document.createElement('li');
     li.className = `task-item${task.done ? ' done' : ''}`;
     li.innerHTML = `
@@ -168,8 +201,36 @@ els.taskForm.addEventListener('submit', (e) => {
   renderTasks();
 });
 
+els.taskFilters.addEventListener('click', (e) => {
+  const btn = e.target.closest('.chip');
+  if (!btn) return;
+  currentTaskCat = btn.dataset.cat;
+  els.taskFilters.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderTasks();
+});
+
+// --- Bloco de Notas Rápido (Auto-save) ---
+els.scratchpad.value = localStorage.getItem(NOTES_KEY) || '';
+
+let noteTimer;
+els.scratchpad.addEventListener('input', () => {
+  els.noteStatus.textContent = 'A guardar...';
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    localStorage.setItem(NOTES_KEY, els.scratchpad.value);
+    els.noteStatus.textContent = 'Guardado';
+  }, 400);
+});
+
+// --- Exportar / Importar Backup (Tarefas + Notas) ---
 els.exportBtn.addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(tasks, null, 2)], { type: 'application/json' });
+  const payload = {
+    tasks,
+    notes: els.scratchpad.value,
+    exportedAt: new Date().toISOString(),
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -189,9 +250,15 @@ els.importFile.addEventListener('change', (e) => {
       const imported = JSON.parse(reader.result);
       if (Array.isArray(imported)) {
         tasks = imported;
-        saveTasks();
-        renderTasks();
+      } else if (imported && Array.isArray(imported.tasks)) {
+        tasks = imported.tasks;
+        if (typeof imported.notes === 'string') {
+          els.scratchpad.value = imported.notes;
+          localStorage.setItem(NOTES_KEY, imported.notes);
+        }
       }
+      saveTasks();
+      renderTasks();
     } catch {
       alert('Ficheiro JSON inválido.');
     }
