@@ -1,13 +1,13 @@
-// Lista de projetos — adiciona aqui cada nova app que criares
+// Lista de ferramentas — adiciona aqui cada nova app que criares
 const PROJECTS = [
   {
-    name: 'BriefFlow',
-    status: 'online', // 'online' | 'building' | 'idea'
-    statusLabel: 'Online',
-    description: 'Transforma notas soltas em briefings ou orçamentos estruturados em Markdown.',
+    name: 'Rotina & Performance',
+    status: 'idea',
+    statusLabel: 'Ideia',
+    description: 'Painel pessoal de hábitos diários, sono, alimentação e treino híbrido (Hyrox + técnico de bombeiro).',
     stack: 'HTML/JS',
-    version: 'v1.0',
-    url: 'https://wilsonmaiapt.github.io/briefflow/',
+    version: 'v0.1',
+    url: '#',
   },
   {
     name: 'Margem & Stock',
@@ -19,10 +19,10 @@ const PROJECTS = [
     url: '#',
   },
   {
-    name: 'Hybrid Log',
+    name: 'Controlo Financeiro',
     status: 'idea',
     statusLabel: 'Ideia',
-    description: 'Registo leve de treinos híbridos (Hyrox e técnico de bombeiro) e consistência semanal.',
+    description: 'Acompanhamento leve de entradas, despesas e objetivos pessoais sem depender de apps pesadas.',
     stack: 'HTML/JS',
     version: 'v0.1',
     url: '#',
