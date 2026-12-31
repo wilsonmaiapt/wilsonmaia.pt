@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wilson Maia — Hub & Ferramentas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="monogram" aria-hidden="true">WM</div>
+        <div>
+          <h1>Wilson Maia</h1>
+          <p class="subtitle">Gestão, operação e código. Ferramentas simples para otimizar processos.</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="themeToggle" class="btn ghost mono" type="button" title="Alternar tema">
+          Tema: Escuro
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Secção 1: Launcher de Apps -->
+      <section class="section">
+        <div class="section-header">
+          <h2>Apps & Projetos</h2>
+          <div class="filter-group" id="projectFilters">
+            <button class="chip active" data-filter="all">Todos</button>
+            <button class="chip" data-filter="online">Online</button>
+            <button class="chip" data-filter="building">Em construção</button>
+            <button class="chip" data-filter="idea">Ideia</button>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
+      </section>
+
+      <!-- Secção 2: Gestão Pessoal (Ideias & Tarefas) -->
+      <section class="section">
+        <div class="section-header">
+          <h2>Painel Rápido — Ideias & Tarefas</h2>
+          <div class="inline-actions">
+            <button id="exportBtn" class="btn ghost mono" type="button">Exportar JSON</button>
+            <button id="importBtn" class="btn ghost mono" type="button">Importar JSON</button>
+            <input id="importFile" type="file" accept="application/json" hidden />
+          </div>
+        </div>
+
+        <div class="panel">
+          <form id="taskForm" class="task-form">
+            <input id="taskInput" type="text" placeholder="Ex.: Adicionar cálculo de IVA ao BriefFlow..." required />
+            <select id="taskCategory">
+              <option value="App">App / Código</option>
+              <option value="Negócio">Negócio</option>
+              <option value="Treino">Treino / Saúde</option>
+              <option value="Geral">Geral</option>
+            </select>
+            <button class="btn primary" type="submit">Adicionar</button>
+          </form>
+
+          <ul id="taskList" class="task-list"></ul>
+          <p id="taskEmpty" class="empty-state">Sem tarefas ou ideias registadas. Tudo limpo.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="mono">© <span id="year"></span> wilsonmaia.pt</span>
+      <div class="footer-links mono">
+        <a href="https://github.com/wilsonmaiapt" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://wilsonmaiapt.github.io/briefflow/" target="_blank" rel="noopener">BriefFlow</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
