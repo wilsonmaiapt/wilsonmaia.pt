@@ -4,14 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wilson Maia — Consultoria & Centro Pessoal</title>
+  <link rel="icon" type="image/jpeg" href="Logo_App.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" type="image/jpeg" href="Logo_App.jpeg" />
 </head>
 <body>
   <div class="container">
+    <!-- Cabeçalho -->
     <header class="topbar">
       <div class="brand">
         <img src="Logo_App.jpeg" alt="Wilson Maia" class="avatar" />
@@ -20,8 +21,8 @@
           <p class="subtitle">Consultoria, operação e tecnologia. Foco em otimizar processos e performance.</p>
           <nav class="social-links mono" aria-label="Redes sociais">
             <a href="https://github.com/wilsonmaiapt" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://www.instagram.com/wilsonmaia.pt/" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://www.linkedin.com/in/wilson-maia-pt/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://instagram.com/TEU_USER" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://linkedin.com/in/TEU_USER" target="_blank" rel="noopener">LinkedIn</a>
           </nav>
         </div>
       </div>
@@ -34,7 +35,51 @@
     </header>
 
     <main>
-      <!-- Secção 1: Apps & Ferramentas Pessoais -->
+      <!-- KPIs / Estado Rápido -->
+      <section class="stats-grid" aria-label="Resumo rápido">
+        <div class="stat-card">
+          <span class="stat-label mono">Data / Hora</span>
+          <strong id="clockDisplay" class="stat-value mono">--:--</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label mono">Tarefas Pendentes</span>
+          <strong id="pendingCount" class="stat-value mono">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label mono">Concluídas</span>
+          <strong id="doneCount" class="stat-value mono">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label mono">Projetos no Hub</span>
+          <strong id="projectsCount" class="stat-value mono">0</strong>
+        </div>
+      </section>
+
+      <!-- Áreas de Foco / Perfil -->
+      <section class="section">
+        <div class="section-header">
+          <h2>Áreas de Foco</h2>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pillar-tag mono">01 · GESTÃO</span>
+            <h3>Operação & Negócio</h3>
+            <p>Experiência prática em gestão, compra e venda, otimização de processos e tomada de decisão direta.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-tag mono">02 · TECH</span>
+            <h3>Código & Segurança</h3>
+            <p>Ferramentas leves, rápidas e privadas (dados locais no browser), focadas em resolver problemas reais.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-tag mono">03 · PERFORMANCE</span>
+            <h3>Disciplina & Saúde</h3>
+            <p>Treino híbrido (Hyrox e técnico de bombeiro), hábitos consistentes, alimentação e longevidade.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ferramentas & Projetos -->
       <section class="section" id="projetos">
         <div class="section-header">
           <h2>Ferramentas & Projetos</h2>
@@ -49,7 +94,7 @@
         <div id="projectsGrid" class="projects-grid"></div>
       </section>
 
-      <!-- Secção 2: Gestão Pessoal (Ideias & Tarefas) -->
+      <!-- Painel Pessoal: Tarefas + Notas Rápidas -->
       <section class="section">
         <div class="section-header">
           <h2>Painel Rápido — Otimizar a Vida</h2>
@@ -60,20 +105,45 @@
           </div>
         </div>
 
-        <div class="panel">
-          <form id="taskForm" class="task-form">
-            <input id="taskInput" type="text" placeholder="Ex.: Definir rotina semanal Hyrox + turno..." required />
-            <select id="taskCategory">
-              <option value="Vida">Vida / Rotina</option>
-              <option value="Treino">Treino / Saúde</option>
-              <option value="Negócio">Negócio</option>
-              <option value="App">App / Código</option>
-            </select>
-            <button class="btn primary" type="submit">Adicionar</button>
-          </form>
+        <div class="workspace-grid">
+          <!-- Coluna Esquerda: Tarefas -->
+          <div class="panel">
+            <form id="taskForm" class="task-form">
+              <input id="taskInput" type="text" placeholder="Ex.: Definir rotina semanal Hyrox + turno..." required />
+              <select id="taskCategory">
+                <option value="Vida">Vida</option>
+                <option value="Treino">Treino</option>
+                <option value="Negócio">Negócio</option>
+                <option value="App">App</option>
+              </select>
+              <button class="btn primary" type="submit">Adicionar</button>
+            </form>
 
-          <ul id="taskList" class="task-list"></ul>
-          <p id="taskEmpty" class="empty-state">Sem tarefas ou ideias registadas. Tudo limpo.</p>
+            <div class="filter-group task-filters" id="taskFilters">
+              <button class="chip active" data-cat="all">Todas</button>
+              <button class="chip" data-cat="Vida">Vida</button>
+              <option hidden></option>
+              <button class="chip" data-cat="Treino">Treino</button>
+              <button class="chip" data-cat="Negócio">Negócio</button>
+              <button class="chip" data-cat="App">App</button>
+            </div>
+
+            <ul id="taskList" class="task-list"></ul>
+            <p id="taskEmpty" class="empty-state">Sem tarefas nesta vista. Tudo limpo.</p>
+          </div>
+
+          <!-- Coluna Direita: Scratchpad / Notas Rápidas -->
+          <div class="panel scratchpad-panel">
+            <div class="scratchpad-header">
+              <span class="mono stat-label">Bloco de Notas (Auto-save)</span>
+              <span id="noteStatus" class="mono note-status">Guardado</span>
+            </div>
+            <textarea
+              id="scratchpad"
+              rows="11"
+              placeholder="Aponta ideias soltas, objetivos da semana, métricas de treino ou notas rápidas..."
+            ></textarea>
+          </div>
         </div>
       </section>
     </main>
