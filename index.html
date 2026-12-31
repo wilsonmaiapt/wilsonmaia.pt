@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wilson Maia — Hub & Ferramentas</title>
+  <title>Wilson Maia — Consultoria & Centro Pessoal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -13,10 +13,17 @@
   <div class="container">
     <header class="topbar">
       <div class="brand">
+        <!-- Se guardares o teu logo na raiz como logo.png, troca o div.monogram por:
+             <img src="logo.png" alt="Wilson Maia" class="avatar" /> -->
         <div class="monogram" aria-hidden="true">WM</div>
         <div>
           <h1>Wilson Maia</h1>
-          <p class="subtitle">Gestão, operação e código. Ferramentas simples para otimizar processos.</p>
+          <p class="subtitle">Consultoria, operação e tecnologia. Foco em otimizar processos e performance.</p>
+          <nav class="social-links mono" aria-label="Redes sociais">
+            <a href="https://github.com/wilsonmaiapt" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://instagram.com/TEU_USER" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://linkedin.com/in/TEU_USER" target="_blank" rel="noopener">LinkedIn</a>
+          </nav>
         </div>
       </div>
 
@@ -28,10 +35,10 @@
     </header>
 
     <main>
-      <!-- Secção 1: Launcher de Apps -->
-      <section class="section">
+      <!-- Secção 1: Apps & Ferramentas Pessoais -->
+      <section class="section" id="projetos">
         <div class="section-header">
-          <h2>Apps & Projetos</h2>
+          <h2>Ferramentas & Projetos</h2>
           <div class="filter-group" id="projectFilters">
             <button class="chip active" data-filter="all">Todos</button>
             <button class="chip" data-filter="online">Online</button>
@@ -46,7 +53,7 @@
       <!-- Secção 2: Gestão Pessoal (Ideias & Tarefas) -->
       <section class="section">
         <div class="section-header">
-          <h2>Painel Rápido — Ideias & Tarefas</h2>
+          <h2>Painel Rápido — Otimizar a Vida</h2>
           <div class="inline-actions">
             <button id="exportBtn" class="btn ghost mono" type="button">Exportar JSON</button>
             <button id="importBtn" class="btn ghost mono" type="button">Importar JSON</button>
@@ -56,12 +63,12 @@
 
         <div class="panel">
           <form id="taskForm" class="task-form">
-            <input id="taskInput" type="text" placeholder="Ex.: Adicionar cálculo de IVA ao BriefFlow..." required />
+            <input id="taskInput" type="text" placeholder="Ex.: Definir rotina semanal Hyrox + turno..." required />
             <select id="taskCategory">
-              <option value="App">App / Código</option>
-              <option value="Negócio">Negócio</option>
+              <option value="Vida">Vida / Rotina</option>
               <option value="Treino">Treino / Saúde</option>
-              <option value="Geral">Geral</option>
+              <option value="Negócio">Negócio</option>
+              <option value="App">App / Código</option>
             </select>
             <button class="btn primary" type="submit">Adicionar</button>
           </form>
@@ -76,7 +83,8 @@
       <span class="mono">© <span id="year"></span> wilsonmaia.pt</span>
       <div class="footer-links mono">
         <a href="https://github.com/wilsonmaiapt" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://wilsonmaiapt.github.io/briefflow/" target="_blank" rel="noopener">BriefFlow</a>
+        <a href="https://instagram.com/TEU_USER" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://linkedin.com/in/TEU_USER" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </footer>
   </div>
